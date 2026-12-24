@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototype 3 — ぬるりスライム Round 1比較</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #11151c;
+      color: #edf2f7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px; min-height: 100vh; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    p { margin: 0; color: #aeb8c6; }
+    .samples { display: grid; grid-template-columns: repeat(4, minmax(210px, 1fr)); gap: 16px; margin-top: 24px; }
+    .sample { padding: 14px; border: 1px solid #2c3543; border-radius: 12px; background: #171d26; }
+    .sample h2 { margin: 0 0 10px; min-height: 42px; font-size: 14px; color: #d7dee9; }
+    .stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 192px;
+      overflow: hidden;
+      background-color: #313847;
+      background-image:
+        linear-gradient(rgb(9 12 17 / 15%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(9 12 17 / 15%) 1px, transparent 1px),
+        url("../../../assets/tiles/floor_01.svg");
+      background-size: 32px 32px;
+    }
+    .sprite-wrap { position: relative; width: 96px; height: 96px; display: grid; place-items: center; }
+    .shadow {
+      position: absolute;
+      left: 50%;
+      top: 68%;
+      width: 38px;
+      height: 11px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: rgb(8 11 18 / 42%);
+      filter: blur(1px);
+    }
+    .sprite { position: relative; display: block; width: 46px; height: 40px; object-fit: fill; image-rendering: auto; }
+    .zoom { margin-top: 10px; display: flex; align-items: center; gap: 10px; color: #8f9bad; font-size: 11px; }
+    .zoom img { width: 92px; height: 80px; object-fit: fill; image-rendering: auto; background: #242b36; }
+    .legend { margin-top: 8px; font: 11px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; color: #8f9bad; overflow-wrap: anywhere; }
+    @media (max-width: 1000px) { .samples { grid-template-columns: repeat(2, minmax(210px, 1fr)); } }
+  </style>
+</head>
+<body>
+  <h1>ぬるりスライム Round 1 — Prototype 3</h1>
+  <p>上段は現行ゲームと同じ46 × 40px。下段は輪郭確認用の2倍表示。</p>
+  <main class="samples">
+    <section class="sample">
+      <h2>現行SVG — 基準</h2>
+      <div class="stage"><div class="sprite-wrap"><span class="shadow"></span><img class="sprite" src="../../../assets/monster_slime.svg" alt="現行スライム"></div></div>
+      <div class="zoom"><img src="../../../assets/monster_slime.svg" alt="現行スライム2倍">2倍</div>
+      <div class="legend">assets/monster_slime.svg</div>
+    </section>
+    <section class="sample">
+      <h2>A — 親しみ重視</h2>
+      <div class="stage"><div class="sprite-wrap"><span class="shadow"></span><img class="sprite" src="../../../assets/actors/monsters/slime/concepts/round1/runtime/slime-concept-a-mascot-color-safe-v2.webp" alt="スライムA案"></div></div>
+      <div class="zoom"><img src="../../../assets/actors/monsters/slime/concepts/round1/runtime/slime-concept-a-mascot-color-safe-v2.webp" alt="スライムA案2倍">2倍</div>
+      <div class="legend">slime-concept-a-mascot-color-safe-v2.webp</div>
+    </section>
+    <section class="sample">
+      <h2>B — 液体感と不気味さの中間</h2>
+      <div class="stage"><div class="sprite-wrap"><span class="shadow"></span><img class="sprite" src="../../../assets/actors/monsters/slime/concepts/round1/runtime/slime-concept-b-creeping-color-safe-v3.webp" alt="スライムB案"></div></div>
+      <div class="zoom"><img src="../../../assets/actors/monsters/slime/concepts/round1/runtime/slime-concept-b-creeping-color-safe-v3.webp" alt="スライムB案2倍">2倍</div>
+      <div class="legend">slime-concept-b-creeping-color-safe-v3.webp</div>
+    </section>
+    <section class="sample">
+      <h2>C — 不気味さ重視</h2>
+      <div class="stage"><div class="sprite-wrap"><span class="shadow"></span><img class="sprite" src="../../../assets/actors/monsters/slime/concepts/round1/runtime/slime-concept-c-uncanny-color-safe-v2.webp" alt="スライムC案"></div></div>
+      <div class="zoom"><img src="../../../assets/actors/monsters/slime/concepts/round1/runtime/slime-concept-c-uncanny-color-safe-v2.webp" alt="スライムC案2倍">2倍</div>
+      <div class="legend">slime-concept-c-uncanny-color-safe-v2.webp</div>
+    </section>
+  </main>
+</body>
+</html>

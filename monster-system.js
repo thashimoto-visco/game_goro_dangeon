@@ -51,6 +51,28 @@
     return { ...base, ...(override || {}) };
   }
 
+  function spriteFromFrame(frame, images) {
+    const sprite = { image: images[frame.asset] };
+    for (const key of ["x", "y", "w", "h", "flipX", "drawW", "drawH", "drawOffsetX", "drawOffsetY"]) {
+      if (frame[key] !== undefined) sprite[key] = frame[key];
+    }
+    return { ...frame, sprite };
+  }
+
+  function selectFrame(frames, progress = 0) {
+    if (!Array.isArray(frames) || frames.length === 0) return null;
+    if (frames.length === 1) return frames[0];
+
+    const safeProgress = Math.max(0, Math.min(0.999999, Number(progress) || 0));
+    const totalDuration = frames.reduce((total, frame) => total + frame.duration, 0);
+    let cursor = safeProgress * totalDuration;
+    for (const frame of frames) {
+      if (cursor < frame.duration) return frame;
+      cursor -= frame.duration;
+    }
+    return frames[frames.length - 1];
+  }
+
   function buildDefinitions(catalog) {
     const entries = Array.isArray(catalog) ? catalog : [];
     return Object.fromEntries(
@@ -145,6 +167,30 @@
       };
     }
 
+    function assetEntries(key) {
+      const definition = definitionByKey(key);
+      if (definition.assets) return Object.entries(definition.assets);
+      return definition.asset ? [["idle", definition.asset]] : [];
+    }
+
+    function createClips(key, images = {}) {
+      const definition = definitionByKey(key);
+      const firstAsset = Object.keys(definition.assets || {})[0] || "idle";
+      const clipDefinitions = definition.clips || {
+        idle: [{ asset: firstAsset, duration: 1 }],
+      };
+      return Object.fromEntries(
+        Object.entries(clipDefinitions).map(([action, frames]) => [
+          action,
+          frames.map((frame) => spriteFromFrame(frame, images)),
+        ])
+      );
+    }
+
+    function clipFor(clips, action) {
+      return clips?.[action] || clips?.idle || [];
+    }
+
     return {
       catalog,
       definitions,
@@ -159,6 +205,10 @@
       definitionByKey,
       typeByKey,
       createEnemy,
+      assetEntries,
+      createClips,
+      clipFor,
+      frameAtProgress: selectFrame,
     };
   }
 
