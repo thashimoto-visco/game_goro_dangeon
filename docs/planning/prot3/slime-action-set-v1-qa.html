@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slime Action Set v1 QA</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+      body { margin: 0; padding: 24px; background: #111827; color: #e5e7eb; }
+      h1 { margin-top: 0; font-size: 22px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+      figure { margin: 0; padding: 12px; border: 1px solid #475569; border-radius: 12px; background: #1e293b; }
+      .stage { display: grid; place-items: center; height: 180px; background: linear-gradient(135deg, #0f172a, #334155); border-radius: 8px; }
+      img { width: 184px; height: 138px; object-fit: contain; }
+      figcaption { margin-top: 8px; font-weight: 700; }
+      small { color: #94a3b8; }
+    </style>
+  </head>
+  <body>
+    <h1>ぬるりスライム Action Set v1</h1>
+    <div class="grid">
+      <figure><div class="stage"><img src="../../../assets/actors/monsters/slime/runtime/slime-idle-v1.webp" alt="idle" /></div><figcaption>idle</figcaption><small>待機</small></figure>
+      <figure><div class="stage"><img src="../../../assets/actors/monsters/slime/runtime/slime-move-squash-v1.webp" alt="move squash" /></div><figcaption>moveSquash</figcaption><small>移動 0–90ms</small></figure>
+      <figure><div class="stage"><img src="../../../assets/actors/monsters/slime/runtime/slime-move-stretch-v1.webp" alt="move stretch" /></div><figcaption>moveStretch</figcaption><small>移動 90–180ms</small></figure>
+      <figure><div class="stage"><img src="../../../assets/actors/monsters/slime/runtime/slime-attack-windup-v1.webp" alt="attack wind-up" /></div><figcaption>attackWindup</figcaption><small>攻撃 0–50ms</small></figure>
+      <figure><div class="stage"><img src="../../../assets/actors/monsters/slime/runtime/slime-attack-strike-v1.webp" alt="attack strike" /></div><figcaption>attackStrike</figcaption><small>攻撃 50–140ms</small></figure>
+      <figure><div class="stage"><img src="../../../assets/actors/monsters/slime/runtime/slime-hit-v1.webp" alt="hit" /></div><figcaption>hit</figcaption><small>被弾 180ms</small></figure>
+      <figure><div class="stage"><img src="../../../assets/actors/monsters/slime/runtime/slime-defeat-v1.webp" alt="defeat" /></div><figcaption>defeat</figcaption><small>撃破effect 300ms</small></figure>
+    </div>
+  </body>
+</html>

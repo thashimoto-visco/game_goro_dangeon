@@ -6,7 +6,29 @@
       defeatText: "吾郎はぬるぬるになった",
       tags: ["slime"],
       stats: { baseHp: 5, baseAtk: 2, hpScale: 1, atkScale: 0.35, exp: 4 },
-      asset: "assets/monster_slime.svg",
+      asset: "assets/actors/monsters/slime/runtime/slime-idle-v1.webp",
+      assets: {
+        idle: "assets/actors/monsters/slime/runtime/slime-idle-v1.webp",
+        moveSquash: "assets/actors/monsters/slime/runtime/slime-move-squash-v1.webp",
+        moveStretch: "assets/actors/monsters/slime/runtime/slime-move-stretch-v1.webp",
+        attackWindup: "assets/actors/monsters/slime/runtime/slime-attack-windup-v1.webp",
+        attackStrike: "assets/actors/monsters/slime/runtime/slime-attack-strike-v1.webp",
+        hit: "assets/actors/monsters/slime/runtime/slime-hit-v1.webp",
+        defeat: "assets/actors/monsters/slime/runtime/slime-defeat-v1.webp",
+      },
+      clips: {
+        idle: [{ asset: "idle", duration: 1 }],
+        move: [
+          { asset: "moveSquash", duration: 90 },
+          { asset: "moveStretch", duration: 90 },
+        ],
+        attack: [
+          { asset: "attackWindup", duration: 50 },
+          { asset: "attackStrike", duration: 90 },
+        ],
+        hit: [{ asset: "hit", duration: 1 }],
+        defeat: [{ asset: "defeat", duration: 1 }],
+      },
       draw: { offsetX: -23, offsetY: -42, w: 46, h: 40 },
       motion: {
         cycle: 720,

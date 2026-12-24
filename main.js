@@ -159,7 +159,10 @@ const images = {
     wand: null,
   },
   monsters: Object.fromEntries(
-    monsterCatalog.map((monster) => [monster.key, monster.asset ? createImage(monster.asset) : null])
+    monsterCatalog.map((monster) => [
+      monster.key,
+      Object.fromEntries(monsterSystem.assetEntries(monster.key).map(([key, path]) => [key, createImage(path)])),
+    ])
   ),
 };
 
@@ -187,7 +190,9 @@ const sprites = {
     scroll: { image: images.icons.scroll },
     wand: { image: images.icons.wand },
   },
-  monsters: Object.fromEntries(monsterCatalog.map((monster) => [monster.key, { image: images.monsters[monster.key] }])),
+  monsters: Object.fromEntries(
+    monsterCatalog.map((monster) => [monster.key, monsterSystem.createClips(monster.key, images.monsters[monster.key])])
+  ),
 };
 
 const runtime = {
@@ -201,6 +206,7 @@ const debugHostAllowed =
   window.location.protocol === "file:" || ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
 const debugStartFloor = Number.parseInt(debugParams.get("floor"), 10);
 const debugEncounterSide = debugParams.get("side");
+const debugMonsterKey = debugParams.get("monster");
 const debug = {
   enabled: debugHostAllowed && debugParams.get("debug") === "1",
   startFloor: Number.isInteger(debugStartFloor) && debugStartFloor >= 1 && debugStartFloor <= 99 ? debugStartFloor : null,
@@ -210,6 +216,7 @@ const debug = {
     ? debugEncounterSide
     : "left",
   encounterDistance: debugParams.get("adjacent") === "1" ? 1 : 2,
+  monsterKey: debugMonsterKey && monsterSystem.definitions[debugMonsterKey] ? debugMonsterKey : null,
   loadout: debugParams.get("loadout") === "1",
   structureOverlay: false,
 };
@@ -1291,11 +1298,12 @@ function addMagicBoltEffect(from, to, color) {
   });
 }
 
-function addDefeatEffect(x, y) {
+function addDefeatEffect(enemy) {
   effects.push({
     type: "defeat",
-    x,
-    y,
+    sprite: enemy.sprite,
+    x: enemy.x,
+    y: enemy.y,
     age: 0,
     duration: 300,
   });
@@ -1768,6 +1776,7 @@ function generateFloor() {
   placeEnemies(layout.rooms);
   placeSpecialEncounterEnemy();
   positionDebugPlayerNearSpecialEncounter();
+  placeDebugMonsterNearPlayer();
   placeItems(layout.rooms);
   placeEventRewards();
   computeVisibleTiles();
@@ -1910,6 +1919,23 @@ function positionDebugPlayerNearSpecialEncounter() {
   state.player.x = position.x;
   state.player.y = position.y;
   updateCameraTarget();
+}
+
+function placeDebugMonsterNearPlayer() {
+  if (!debug.enabled || !debug.monsterKey) return;
+  const distance = debug.encounterDistance;
+  const positionsBySide = {
+    left: { x: state.player.x - distance, y: state.player.y },
+    right: { x: state.player.x + distance, y: state.player.y },
+    above: { x: state.player.x, y: state.player.y - distance },
+    below: { x: state.player.x, y: state.player.y + distance },
+  };
+  const preferred = positionsBySide[debug.encounterSide];
+  const positions = [preferred, ...Object.values(positionsBySide).filter((position) => position !== preferred)];
+  const position = positions.find((candidate) => isWalkable(candidate.x, candidate.y));
+  if (!position) return;
+  const type = monsterTypeByKey(debug.monsterKey);
+  state.enemies = [createEnemy(type, position.x, position.y)];
 }
 
 function applyDebugEncounterLoadout() {
@@ -2059,7 +2085,7 @@ function handleEnemyDefeat(enemy) {
   if (strong) {
     state.stats.strongDefeated += 1;
     playSound("strongDefeat");
-    addDefeatEffect(enemy.x, enemy.y);
+    addDefeatEffect(enemy);
     addFloatingText("強敵撃破", enemy.x, enemy.y, "#fde047");
     addLog(`強敵の${enemy.name}をたおした！`);
     startHitStop(170);
@@ -2071,7 +2097,7 @@ function handleEnemyDefeat(enemy) {
     }
   } else {
     playSound("defeat");
-    addDefeatEffect(enemy.x, enemy.y);
+    addDefeatEffect(enemy);
     addFloatingText("撃破", enemy.x, enemy.y, "#fca5a5");
     addLog(`${enemy.name}をたおした！`);
   }
@@ -2277,8 +2303,12 @@ function performEnemyIntent(enemy, intent) {
       (intent.x !== state.player.x || intent.y !== state.player.y) &&
       !isBlockedForEnemy(intent.x, intent.y, enemy)
     ) {
+      enemy.moveFromX = enemy.x;
+      enemy.moveFromY = enemy.y;
       enemy.x = intent.x;
       enemy.y = intent.y;
+      enemy.moveTime = 180;
+      enemy.moveDuration = 180;
     }
     return;
   }
@@ -3208,9 +3238,29 @@ function drawEnemyShadow(position, draw, motion, tuning) {
   ctx.restore();
 }
 
-function drawEnemySpriteWithIdle(enemy, sprite, position, draw, motion) {
+function enemyActionFrame(enemy, clips) {
+  let action = "idle";
+  let progress = enemyMotionPhase(enemy, monsterSystem.definitionByKey(enemy.sprite).motion);
+  if (enemy.moveTime > 0) {
+    action = "move";
+    progress = 1 - enemy.moveTime / Math.max(1, enemy.moveDuration || 1);
+  }
+  if (enemy.counterTime > 0) {
+    action = "attack";
+    progress = 1 - enemy.counterTime / Math.max(1, enemy.counterDuration || 1);
+  }
+  if (enemy.hitTime > 0) {
+    action = "hit";
+    progress = 1 - enemy.hitTime / Math.max(1, enemy.hitDuration || 1);
+  }
+  const frames = monsterSystem.clipFor(clips, action);
+  return monsterSystem.frameAtProgress(frames, progress);
+}
+
+function drawEnemySpriteWithIdle(enemy, clips, position, draw, motion) {
   const tuning = enemyMotionTuning(enemy, motion);
   const anchorY = draw.h * motion.anchor;
+  const frame = enemyActionFrame(enemy, clips);
 
   drawEnemyShadow(position, draw, motion, tuning);
 
@@ -3219,7 +3269,7 @@ function drawEnemySpriteWithIdle(enemy, sprite, position, draw, motion) {
   ctx.translate(position.x + draw.w / 2, position.y + anchorY + tuning.bob);
   ctx.rotate(tuning.rotation);
   ctx.scale(tuning.scaleX, tuning.scaleY);
-  const didDraw = drawSprite(sprite, -draw.w / 2, -anchorY, draw.w, draw.h);
+  const didDraw = drawSprite(frame?.sprite, -draw.w / 2, -anchorY, draw.w, draw.h);
   if (!didDraw) {
     drawMonsterShape(enemy, -draw.w / 2, -anchorY, draw);
   }
@@ -3309,6 +3359,7 @@ function updateEnemyReactions(delta) {
   for (const enemy of state.enemies) {
     enemy.hitTime = Math.max(0, (enemy.hitTime || 0) - delta);
     enemy.counterTime = Math.max(0, (enemy.counterTime || 0) - delta);
+    enemy.moveTime = Math.max(0, (enemy.moveTime || 0) - delta);
   }
 }
 
@@ -3660,15 +3711,28 @@ function drawItemLayer() {
   }
 }
 
+function actorVisualGrid(actor) {
+  if (actor === state.player) return getPlayerVisualGrid();
+  if (actor.moveTime > 0) {
+    const progress = 1 - actor.moveTime / Math.max(1, actor.moveDuration || 1);
+    const eased = progress * progress * (3 - 2 * progress);
+    return {
+      x: (actor.moveFromX ?? actor.x) + (actor.x - (actor.moveFromX ?? actor.x)) * eased,
+      y: (actor.moveFromY ?? actor.y) + (actor.y - (actor.moveFromY ?? actor.y)) * eased,
+    };
+  }
+  return actor;
+}
+
 function actorFootY(actor) {
   if (actor === state.player) {
     return gridToWorldY(getPlayerVisualGrid().y) + TILE;
   }
-  return gridToWorldY(actor.y) + TILE;
+  return gridToWorldY(actorVisualGrid(actor).y) + TILE;
 }
 
 function actorDrawPosition(actor, draw) {
-  const visual = actor === state.player ? getPlayerVisualGrid() : actor;
+  const visual = actorVisualGrid(actor);
   const footX = gridToWorldX(visual.x) + TILE / 2;
   const footY = gridToWorldY(visual.y) + TILE;
   let reactionX = 0;
@@ -3860,12 +3924,12 @@ function drawEnemyActor(enemy) {
   const draw = monster.draw;
   const motion = monster.motion;
   const position = actorDrawPosition(enemy, draw);
-  const sprite = sprites.monsters[enemy.sprite];
+  const clips = sprites.monsters[enemy.sprite];
   ctx.save();
   if (enemy.encounterRank === "strong") {
     drawStrongEnemyAura(position, draw);
   }
-  drawEnemySpriteWithIdle(enemy, sprite, position, draw, motion);
+  drawEnemySpriteWithIdle(enemy, clips, position, draw, motion);
   ctx.restore();
   drawEnemyHpBar(enemy, position, draw);
   drawEnemyStatusMarks(enemy, position, draw);
@@ -4007,6 +4071,18 @@ function drawDefeatEffect(effect) {
   const progress = effect.age / effect.duration;
   const alpha = Math.max(0, 1 - progress);
   const center = effectScreenCenter(effect);
+
+  const monster = monsterSystem.definitionByKey(effect.sprite);
+  const frame = monsterSystem.frameAtProgress(monsterSystem.clipFor(sprites.monsters[effect.sprite], "defeat"), progress);
+  if (frame?.sprite) {
+    const position = actorDrawPosition(effect, monster.draw);
+    const anchorY = monster.draw.h * monster.motion.anchor;
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, alpha * 1.35);
+    drawEnemyShadow(position, monster.draw, monster.motion, { shadowScale: 1 - progress * 0.25 });
+    drawSprite(frame.sprite, position.x, position.y, monster.draw.w, monster.draw.h);
+    ctx.restore();
+  }
 
   ctx.save();
   ctx.globalAlpha = alpha;

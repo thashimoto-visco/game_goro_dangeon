@@ -1,0 +1,267 @@
+{
+  "date": "2026-09-07",
+  "mode": "built-in imagegen",
+  "basePrompt": "Use case: stylized-concept\nAsset type: production single-frame 2D dungeon monster sprite.\nBackdrop: completely uniform bright chroma green #00FF00, no floor, no ground shadow.\nStyle: rich hand-drawn anime cel shading, three crisp shadow values, confident thick dark outlines, broad highlights, readable at 60 pixels, polished compact dark-fantasy game art. No pixel art.\nCamera: slightly top-down orthographic three-quarter overhead view, face and chest squarely toward screen bottom/viewer, never sideways; whole character including wings and tail fully inside square canvas, centered, 15% clear margins.\nFixed screen lighting: warm cream on viewer-left, blue-violet shadow/rim on viewer-right. No mirror lighting.\nConstraints: exactly ONE character, no sheet, no multiple views, no captions, text, watermark, floor, scenery, motion lines or separate particles.\n",
+  "specs": [
+    {
+      "key": "miniDevil",
+      "slug": "mini-devil",
+      "subject": "A compact mischievous imp demon, about 2.5 heads tall, coral-red skin, two short ivory horns, charcoal-purple bat wings, pointed ears, amber eyes and sly dangerous grin, tiny black loincloth belt and wrist wraps, short clawed feet, curved spade-tail connected visibly to hip. No weapon. Clearly a formidable cute-but-dangerous dungeon monster.",
+      "moveA": "Hover forward with wings lifted high in an upstroke, feet trailing and knees slightly tucked.",
+      "moveB": "Same hover position with both wings sweeping down and outward in a downstroke, same torso height and feet trailing.",
+      "windup": "Clench both fists and draw the arms back, wings bent behind the torso, brows lowered for an imminent claw strike.",
+      "attack": "Thrust both clawed hands toward the viewer in a forceful short double-hand strike, wings spread to brace, fierce grin.",
+      "hit": "Recoil slightly, eyes squeezed shut and shoulders hunched, wings partially buckled, retain entire body.",
+      "defeat": "Slumped sitting low with closed eyes, bowed head and drooping folded wings, tail curled beside the feet, exhausted and defeated, non-gory."
+    },
+    {
+      "key": "bat",
+      "slug": "bat",
+      "subject": "A small violet cave bat with a compact furry plum body, huge pointed ears, two amber eyes, tiny ivory fangs, broad angular purple membrane wings and two tiny claw feet. A sly intense expression, cute-but-uncanny dungeon monster. The two wings are anatomically attached to the body.",
+      "moveA": "Both wings lifted high and bent in an upstroke, torso and head stay at the same height, feet tucked.",
+      "moveB": "Both wings sweeping low and outward in a strong downstroke, torso and head stay at the same height, feet tucked.",
+      "windup": "Draw the wings backward and tuck the feet, lean the head slightly forward, narrow the amber eyes to prepare to bite.",
+      "attack": "Dive toward the viewer with head thrust forward and mouth open showing the tiny fangs, wings swept backward, recognizable intense face.",
+      "hit": "Flinch with squeezed-shut eyes, ears tilted outward and wings slightly crumpled asymmetrically, alive but hurt.",
+      "defeat": "Lie low as a small collapsed bat with closed eyes and both wings folded loosely around the body, ears drooping, non-gory."
+    },
+    {
+      "key": "golem",
+      "slug": "golem",
+      "subject": "A squat broad-shouldered rock golem, 2.5 heads tall, heavy warm ochre and slate stone blocks, large angular fists, short thick segmented stone legs, small rectangular head sunk into shoulders, amber eyes in a dark brow slit, sparse deep cracks with muted amber cores. Stern sturdy dungeon monster, strong trapezoid silhouette, no weapon.",
+      "moveA": "Walking toward the viewer: its anatomical RIGHT foot forward and LEFT fist forward; opposite foot planted back, clear modest stride not wide standing stance. Head stays level.",
+      "moveB": "Walking toward the viewer: its anatomical LEFT foot forward and RIGHT fist forward; opposite foot planted back, swap both arms and legs from the other contact pose. Head stays level.",
+      "windup": "Draw both massive stone fists back and bend knees slightly, prepare a heavy double hammer strike, stern focused eyes.",
+      "attack": "Drive both giant stone fists forward and downward toward the viewer, shoulder mass tilts forward slightly, powerful heavy impact pose. Keep legs and head recognizable.",
+      "hit": "Brace and recoil with a slight shoulder tilt, eyes narrowed, one stone arm guarding the torso; all stone pieces remain connected.",
+      "defeat": "Collapsed into a low connected heap of the same large stone blocks, head resting among arms with dark extinguished eyes. No floating or detached debris."
+    },
+    {
+      "key": "poisonLizard",
+      "slug": "poison-lizard",
+      "subject": "A low stocky four-legged poisonous dungeon lizard with moss-olive scales, amber slit eyes, short purple dorsal plates, paired plum-purple poison glands behind the jaw, a broad wedge head with small ivory fangs, four splayed clawed legs and a thick curled tapering tail visible connected behind its side. Large simple scale plates, alert predatory expression. Not a dragon; no wings.",
+      "moveA": "Low crawling stride toward the viewer: anatomical RIGHT foreleg and LEFT hindleg step forward, the other diagonal pair braces backward; belly stays level.",
+      "moveB": "Low crawling stride toward the viewer: anatomical LEFT foreleg and RIGHT hindleg step forward, the other diagonal pair braces backward; visibly swap diagonal feet, belly stays level.",
+      "windup": "Crouch low with neck drawn back, poison glands slightly swelling and jaw barely open to prepare a venomous bite.",
+      "attack": "Thrust the broad head and open jaws toward the viewer showing small fangs, purple throat glands tense, front claws braced. No projectile or spit.",
+      "hit": "Recoil with eyes squeezed shut, head pulled sideways slightly, neck tucked and tail curled tighter. Keep four legs and body intact.",
+      "defeat": "Lie flat and limp on the belly with closed eyes, jaw shut, legs bent outward and tail at rest, low inert silhouette, non-gory."
+    },
+    {
+      "key": "puffMushroom",
+      "slug": "puff-mushroom",
+      "subject": "A squat animate dungeon mushroom, a broad plum-magenta domed cap with a few large cream spots, pale lavender gills under the rim, thick short ivory stalk face with dark oval eyes and a small pursed mouth, two stubby root feet and tiny root arms connected to the stalk. Soft springy shape, slightly eerie but charming expression. No green details.",
+      "moveA": "Squash low onto the two root feet, stalk compressed and cap lowered and broadened slightly, eyes open, preparing a little scoot.",
+      "moveB": "Stretch the stalk modestly forward and up while the cap lifts, root feet extend in a small scooting step, eyes open. Keep bottom feet anchor nearly unchanged.",
+      "windup": "Compress the stalk and puff the cap noticeably wider, cheeks inflated, mouth tightly pursed, gills exposed as pressure builds for spore attack.",
+      "attack": "Extend upward and forward with gills flared and a small round open mouth releasing a spore shot, cap stretched; do not draw spores or projectile, they are rendered by the game.",
+      "hit": "Cap dents to one side and stalk buckles a little, eyes tightly closed and mouth grimacing, all parts connected.",
+      "defeat": "Slump low with cap folded over the short collapsed stalk, root feet lying outward, closed eyes partly visible under cap, non-gory and inert."
+    }
+  ],
+  "outputs": [
+    {
+      "key": "miniDevil",
+      "action": "idle",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-cb6fb235-ad05-4984-9af4-305113c17158.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/mini-devil/source/chroma/mini-devil-idle-green-v1.png",
+      "prompt": "Use case: stylized-concept\nAsset type: production single-frame 2D dungeon monster sprite.\nBackdrop: completely uniform bright chroma green #00FF00, no floor, no ground shadow.\nStyle: rich hand-drawn anime cel shading, three crisp shadow values, confident thick dark outlines, broad highlights, readable at 60 pixels, polished compact dark-fantasy game art. No pixel art.\nCamera: slightly top-down orthographic three-quarter overhead view, face and chest squarely toward screen bottom/viewer, never sideways; whole character including wings and tail fully inside square canvas, centered, 15% clear margins.\nFixed screen lighting: warm cream on viewer-left, blue-violet shadow/rim on viewer-right. No mirror lighting.\nConstraints: exactly ONE character, no sheet, no multiple views, no captions, text, watermark, floor, scenery, motion lines or separate particles.\n\nSubject: A compact mischievous imp demon, about 2.5 heads tall, coral-red skin, two short ivory horns, charcoal-purple bat wings, pointed ears, amber eyes and sly dangerous grin, tiny black loincloth belt and wrist wraps, short clawed feet, curved spade-tail connected visibly to hip. No weapon. Clearly a formidable cute-but-dangerous dungeon monster.\nPose: idle hovering, both wings half spread, feet hanging evenly, hands relaxed."
+    },
+    {
+      "key": "bat",
+      "action": "idle",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-6e64b667-394d-4c34-8d26-081568aa706f.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/bat/source/chroma/bat-idle-green-v1.png",
+      "prompt": "Use case: stylized-concept\nAsset type: production single-frame 2D dungeon monster sprite.\nBackdrop: completely uniform bright chroma green #00FF00, no floor, no ground shadow.\nStyle: rich hand-drawn anime cel shading, three crisp shadow values, confident thick dark outlines, broad highlights, readable at 60 pixels, polished compact dark-fantasy game art. No pixel art.\nCamera: slightly top-down orthographic three-quarter overhead view, face and chest squarely toward screen bottom/viewer, never sideways; whole character including wings and tail fully inside square canvas, centered, 15% clear margins.\nFixed screen lighting: warm cream on viewer-left, blue-violet shadow/rim on viewer-right. No mirror lighting.\nConstraints: exactly ONE character, no sheet, no multiple views, no captions, text, watermark, floor, scenery, motion lines or separate particles.\n\nSubject: A small violet cave bat with a compact furry plum body, huge pointed ears, two amber eyes, tiny ivory fangs, broad angular purple membrane wings and two tiny claw feet. A sly intense expression, cute-but-uncanny dungeon monster. The two wings are anatomically attached to the body.\nPose: idle hovering, wings extended horizontally in a relaxed bend, alert front-facing eyes."
+    },
+    {
+      "key": "golem",
+      "action": "idle",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-ffbff28b-c035-40b2-b78b-8b5b2485e032.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/golem/source/chroma/golem-idle-green-v1.png",
+      "prompt": "Use case: stylized-concept\nAsset type: production single-frame 2D dungeon monster sprite.\nBackdrop: completely uniform bright chroma green #00FF00, no floor, no ground shadow.\nStyle: rich hand-drawn anime cel shading, three crisp shadow values, confident thick dark outlines, broad highlights, readable at 60 pixels, polished compact dark-fantasy game art. No pixel art.\nCamera: slightly top-down orthographic three-quarter overhead view, face and chest squarely toward screen bottom/viewer, never sideways; whole character including wings and tail fully inside square canvas, centered, 15% clear margins.\nFixed screen lighting: warm cream on viewer-left, blue-violet shadow/rim on viewer-right. No mirror lighting.\nConstraints: exactly ONE character, no sheet, no multiple views, no captions, text, watermark, floor, scenery, motion lines or separate particles.\n\nSubject: A squat broad-shouldered rock golem, 2.5 heads tall, heavy warm ochre and slate stone blocks, large angular fists, short thick segmented stone legs, small rectangular head sunk into shoulders, amber eyes in a dark brow slit, sparse deep cracks with muted amber cores. Stern sturdy dungeon monster, strong trapezoid silhouette, no weapon.\nPose: idle standing firmly on both feet, hands down, balanced stance."
+    },
+    {
+      "key": "poisonLizard",
+      "action": "idle",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-ae4b64ac-71f2-4e6e-b510-2045306f8efa.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/poison-lizard/source/chroma/poison-lizard-idle-green-v1.png",
+      "prompt": "Use case: stylized-concept\nAsset type: production single-frame 2D dungeon monster sprite.\nBackdrop: completely uniform bright chroma green #00FF00, no floor, no ground shadow.\nStyle: rich hand-drawn anime cel shading, three crisp shadow values, confident thick dark outlines, broad highlights, readable at 60 pixels, polished compact dark-fantasy game art. No pixel art.\nCamera: slightly top-down orthographic three-quarter overhead view, face and chest squarely toward screen bottom/viewer, never sideways; whole character including wings and tail fully inside square canvas, centered, 15% clear margins.\nFixed screen lighting: warm cream on viewer-left, blue-violet shadow/rim on viewer-right. No mirror lighting.\nConstraints: exactly ONE character, no sheet, no multiple views, no captions, text, watermark, floor, scenery, motion lines or separate particles.\n\nSubject: A low stocky four-legged poisonous dungeon lizard with moss-olive scales, amber slit eyes, short purple dorsal plates, paired plum-purple poison glands behind the jaw, a broad wedge head with small ivory fangs, four splayed clawed legs and a thick curled tapering tail visible connected behind its side. Large simple scale plates, alert predatory expression. Not a dragon; no wings.\nPose: idle, balanced resting posture, looking straight toward viewer with clear face."
+    },
+    {
+      "key": "puffMushroom",
+      "action": "idle",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-8ce6d110-bbdb-4216-bf4e-f67517947e87.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/puff-mushroom/source/chroma/puff-mushroom-idle-green-v1.png",
+      "prompt": "Use case: stylized-concept\nAsset type: production single-frame 2D dungeon monster sprite.\nBackdrop: completely uniform bright chroma green #00FF00, no floor, no ground shadow.\nStyle: rich hand-drawn anime cel shading, three crisp shadow values, confident thick dark outlines, broad highlights, readable at 60 pixels, polished compact dark-fantasy game art. No pixel art.\nCamera: slightly top-down orthographic three-quarter overhead view, face and chest squarely toward screen bottom/viewer, never sideways; whole character including wings and tail fully inside square canvas, centered, 15% clear margins.\nFixed screen lighting: warm cream on viewer-left, blue-violet shadow/rim on viewer-right. No mirror lighting.\nConstraints: exactly ONE character, no sheet, no multiple views, no captions, text, watermark, floor, scenery, motion lines or separate particles.\n\nSubject: A squat animate dungeon mushroom, a broad plum-magenta domed cap with a few large cream spots, pale lavender gills under the rim, thick short ivory stalk face with dark oval eyes and a small pursed mouth, two stubby root feet and tiny root arms connected to the stalk. Soft springy shape, slightly eerie but charming expression. No green details.\nPose: idle, balanced resting posture, looking straight toward viewer with clear face."
+    },
+    {
+      "key": "miniDevil",
+      "action": "moveA",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-2b2d8a76-cdae-435b-83fe-d0c71a5d1e72.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/mini-devil/source/chroma/mini-devil-moveA-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Hover forward with wings lifted high in an upstroke, feet trailing and knees slightly tucked."
+    },
+    {
+      "key": "miniDevil",
+      "action": "moveB",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-e1263328-1a0e-4eef-80a5-7cfbfd921c8c.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/mini-devil/source/chroma/mini-devil-moveB-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Same hover position with both wings sweeping down and outward in a downstroke, same torso height and feet trailing."
+    },
+    {
+      "key": "miniDevil",
+      "action": "windup",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-494f1497-53ab-419d-b49f-7b15bb21ac3b.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/mini-devil/source/chroma/mini-devil-windup-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Clench both fists and draw the arms back, wings bent behind the torso, brows lowered for an imminent claw strike."
+    },
+    {
+      "key": "miniDevil",
+      "action": "attack",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-9978d392-c0ba-47b7-8dbc-a8d0dc6e2e23.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/mini-devil/source/chroma/mini-devil-attack-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Thrust both clawed hands toward the viewer in a forceful short double-hand strike, wings spread to brace, fierce grin."
+    },
+    {
+      "key": "miniDevil",
+      "action": "hit",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-eb40dbd2-52db-45d5-b6ef-0234e4d6b226.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/mini-devil/source/chroma/mini-devil-hit-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Recoil slightly, eyes squeezed shut and shoulders hunched, wings partially buckled, retain entire body."
+    },
+    {
+      "key": "miniDevil",
+      "action": "defeat",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-9e926015-1d19-4ead-98c0-c1d7e45634bd.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/mini-devil/source/chroma/mini-devil-defeat-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Slumped sitting low with closed eyes, bowed head and drooping folded wings, tail curled beside the feet, exhausted and defeated, non-gory."
+    },
+    {
+      "key": "bat",
+      "action": "moveA",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-ca7b4ced-e4b2-4f9e-a21e-3b438d17a18f.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/bat/source/chroma/bat-moveA-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Both wings lifted high and bent in an upstroke, torso and head stay at the same height, feet tucked."
+    },
+    {
+      "key": "bat",
+      "action": "moveB",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-a75cbfc8-d2a2-4572-8e6a-7c911ce53e0a.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/bat/source/chroma/bat-moveB-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Both wings sweeping low and outward in a strong downstroke, torso and head stay at the same height, feet tucked."
+    },
+    {
+      "key": "bat",
+      "action": "windup",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-466d093b-d2e9-465a-bb46-1efc533b0227.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/bat/source/chroma/bat-windup-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Draw the wings backward and tuck the feet, lean the head slightly forward, narrow the amber eyes to prepare to bite."
+    },
+    {
+      "key": "bat",
+      "action": "attack",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-4a167aef-0411-4f14-8725-1051439c9677.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/bat/source/chroma/bat-attack-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Dive toward the viewer with head thrust forward and mouth open showing the tiny fangs, wings swept backward, recognizable intense face."
+    },
+    {
+      "key": "bat",
+      "action": "hit",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-bbfac076-2414-4637-ba67-47efa52d211c.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/bat/source/chroma/bat-hit-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Flinch with squeezed-shut eyes, ears tilted outward and wings slightly crumpled asymmetrically, alive but hurt."
+    },
+    {
+      "key": "bat",
+      "action": "defeat",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-31544763-7e89-4cce-ab99-d0ac6b53201e.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/bat/source/chroma/bat-defeat-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Lie low as a small collapsed bat with closed eyes and both wings folded loosely around the body, ears drooping, non-gory."
+    },
+    {
+      "key": "golem",
+      "action": "moveA",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-ac8074ac-db86-4be3-94bf-482c050f9d06.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/golem/source/chroma/golem-moveA-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Walking toward the viewer: its anatomical RIGHT foot forward and LEFT fist forward; opposite foot planted back, clear modest stride not wide standing stance. Head stays level.\nThis must be a true stride with one foot nearer the viewer and the other behind, not an idle wide stance. Opposite arm to front foot swings forward."
+    },
+    {
+      "key": "golem",
+      "action": "moveB",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-c4679e52-852a-43ae-b11f-23a2f6994959.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/golem/source/chroma/golem-moveB-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Walking toward the viewer: its anatomical LEFT foot forward and RIGHT fist forward; opposite foot planted back, swap both arms and legs from the other contact pose. Head stays level.\nThis must be a true stride with one foot nearer the viewer and the other behind, not an idle wide stance. Opposite arm to front foot swings forward."
+    },
+    {
+      "key": "golem",
+      "action": "windup",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-e3b473fb-d9fa-4f9d-8650-de2fe1cc73ba.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/golem/source/chroma/golem-windup-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Draw both massive stone fists back and bend knees slightly, prepare a heavy double hammer strike, stern focused eyes."
+    },
+    {
+      "key": "golem",
+      "action": "attack",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-13dcefd0-b90c-4877-a031-d35d3f268ffb.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/golem/source/chroma/golem-attack-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Drive both giant stone fists forward and downward toward the viewer, shoulder mass tilts forward slightly, powerful heavy impact pose. Keep legs and head recognizable."
+    },
+    {
+      "key": "golem",
+      "action": "hit",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-7cd02e59-f41e-43c0-8990-bb0e77b3702c.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/golem/source/chroma/golem-hit-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: A fantasy stone statue in a defensive bracing pose: one connected stone forearm guards its chest, shoulders gently tilted, amber eyes narrowed. All stone blocks intact and connected. Harmless stylized game animation."
+    },
+    {
+      "key": "golem",
+      "action": "defeat",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-4c4b8997-8d84-467d-914f-423cdfb17272.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/golem/source/chroma/golem-defeat-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: A deactivated magical stone statue resting as a low compact connected arrangement of its original stone blocks. Its head rests on folded stone arms, amber eye lights switched off. Quiet inert resting pose, all pieces touching, no particles."
+    },
+    {
+      "key": "poisonLizard",
+      "action": "moveA",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-a09db2fa-941a-4120-86ee-67aea1711558.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/poison-lizard/source/chroma/poison-lizard-moveA-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Low crawling stride toward the viewer: anatomical RIGHT foreleg and LEFT hindleg step forward, the other diagonal pair braces backward; belly stays level."
+    },
+    {
+      "key": "poisonLizard",
+      "action": "moveB",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-0425a332-fa50-43b0-8b68-c35c1ce5754a.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/poison-lizard/source/chroma/poison-lizard-moveB-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Low crawling stride toward the viewer: anatomical LEFT foreleg and RIGHT hindleg step forward, the other diagonal pair braces backward; visibly swap diagonal feet, belly stays level."
+    },
+    {
+      "key": "poisonLizard",
+      "action": "windup",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-3405ecf3-1536-46f4-acee-6a30fa400c10.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/poison-lizard/source/chroma/poison-lizard-windup-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Crouch low with neck drawn back, poison glands slightly swelling and jaw barely open to prepare a venomous bite."
+    },
+    {
+      "key": "poisonLizard",
+      "action": "attack",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-a8525d95-b563-4224-a9d4-1cbba10f9cdf.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/poison-lizard/source/chroma/poison-lizard-attack-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Thrust the broad head and open jaws toward the viewer showing small fangs, purple throat glands tense, front claws braced. No projectile or spit."
+    },
+    {
+      "key": "poisonLizard",
+      "action": "hit",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-bcfd91c8-6d94-43c6-b7fa-bee543ae68dd.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/poison-lizard/source/chroma/poison-lizard-hit-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Recoil with eyes squeezed shut, head pulled sideways slightly, neck tucked and tail curled tighter. Keep four legs and body intact."
+    },
+    {
+      "key": "poisonLizard",
+      "action": "defeat",
+      "original": "C:\\Users\\thashimoto.VISCO\\.codex\\generated_images\\01a022c4-41d3-7a43-8d2b-a37a8ab09dd0\\exec-6f5889f6-0164-4c38-984e-5a82ca8fa1a7.png",
+      "path": "E:/Current_Dev/Git_practice/etc/goro_dangeon/game_goro_dangeon/assets/actors/monsters/poison-lizard/source/chroma/poison-lizard-defeat-green-v1.png",
+      "prompt": "Use case: identity-preserve.\nInput image 1: exact canonical character to edit. Change ONLY its action pose as specified below. Preserve the character identity, face, anatomy, colors, details, outline weight and rich cel shading. Preserve the overhead camera angle and straight-down/front-facing direction. Preserve the same torso/head SCALE relative to canvas, not same bounding-box size; wings can change outline without changing body scale. Full silhouette must remain inside canvas with clear margins. Fixed light remains warm screen-left and blue-violet screen-right; never mirror colors or lighting. Background MUST remain pure solid #00FF00, no ground or shadow, no letters, no particles, no effects, one connected character only.\nAction: Lie flat and limp on the belly with closed eyes, jaw shut, legs bent outward and tail at rest, low inert silhouette, non-gory."
+    }
+  ]
+}

@@ -56,6 +56,21 @@ assert.strictEqual(
 assert.strictEqual(monsterSystem.createEnemy(monsterSystem.typeByKey("slime"), 1, 1, 1).atk, 2, "1F slime is unchanged");
 assert.strictEqual(monsterSystem.createEnemy(monsterSystem.typeByKey("bat"), 1, 1, 2).atk, 3, "2F bat is unchanged");
 
+const slimeDefinition = monsterSystem.definitionByKey("slime");
+assert.deepStrictEqual(Array.from(Object.keys(slimeDefinition.clips)), ["idle", "move", "attack", "hit", "defeat"]);
+for (const [assetKey, assetPath] of monsterSystem.assetEntries("slime")) {
+  assert(!assetPath.startsWith("/"), `${assetKey} should use a subpath-safe relative URL`);
+  assert(fs.existsSync(path.join(root, assetPath)), `${assetKey} should exist at ${assetPath}`);
+}
+const slimeImages = Object.fromEntries(monsterSystem.assetEntries("slime").map(([key]) => [key, { key }]));
+const slimeClips = monsterSystem.createClips("slime", slimeImages);
+assert.strictEqual(monsterSystem.frameAtProgress(slimeClips.move, 0).asset, "moveSquash");
+assert.strictEqual(monsterSystem.frameAtProgress(slimeClips.move, 0.75).asset, "moveStretch");
+assert.strictEqual(monsterSystem.frameAtProgress(slimeClips.attack, 0).asset, "attackWindup");
+assert.strictEqual(monsterSystem.frameAtProgress(slimeClips.attack, 0.8).asset, "attackStrike");
+assert.strictEqual(monsterSystem.frameAtProgress(slimeClips.hit, 0.5).asset, "hit");
+assert.strictEqual(monsterSystem.frameAtProgress(slimeClips.defeat, 0.5).asset, "defeat");
+
 const spawnTables = context.window.GORO_DUNGEON_ENEMY_SPAWN_TABLES;
 assert.deepStrictEqual(
   Array.from(spawnTables.find((table) => table.minFloor === 1).entries, (entry) => entry.type),

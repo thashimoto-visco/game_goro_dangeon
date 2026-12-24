@@ -40,6 +40,12 @@ def parse_args() -> argparse.Namespace:
         help="Strength of green-spill reduction on green-dominant pixels, 0..1 (default: 0.9)",
     )
     parser.add_argument(
+        "--despill-alpha-max",
+        type=int,
+        default=255,
+        help="Apply despill only at or below this alpha; use 254 to preserve opaque green subjects",
+    )
+    parser.add_argument(
         "--trim",
         action="store_true",
         help="Crop to the non-transparent bounding box after extraction",
@@ -103,11 +109,14 @@ def remove_green(
     opaque_excess: float,
     transparent_excess: float,
     despill: float,
+    despill_alpha_max: int,
 ) -> Image.Image:
     if transparent_excess <= opaque_excess:
         raise ValueError("--transparent-excess must be greater than --opaque-excess")
     if not 0.0 <= despill <= 1.0:
         raise ValueError("--despill must be between 0 and 1")
+    if not 0 <= despill_alpha_max <= 255:
+        raise ValueError("--despill-alpha-max must be between 0 and 255")
 
     source = image.convert("RGB")
     output_pixels: list[tuple[int, int, int, int]] = []
@@ -134,7 +143,7 @@ def remove_green(
         # only partial-alpha pixels. Pull green toward the red/blue average so
         # a blue rim light does not become cyan after chroma removal. This
         # project has no intentional green in character art.
-        if green > max(red, blue):
+        if alpha <= despill_alpha_max and green > max(red, blue):
             neutral_green = (red + blue) / 2
             spill = green - neutral_green
             green = round(green - spill * despill)
@@ -278,6 +287,7 @@ def main() -> None:
         opaque_excess=args.opaque_excess,
         transparent_excess=args.transparent_excess,
         despill=args.despill,
+        despill_alpha_max=args.despill_alpha_max,
     )
 
     if args.keep_largest_alpha_component:
