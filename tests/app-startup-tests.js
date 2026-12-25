@@ -82,6 +82,21 @@ function startApp({ search, protocol = "file:", hostname = "", seed = 12345, tes
     clearRect() {},
     fillRect() {},
     strokeRect() {},
+    beginPath() {},
+    closePath() {},
+    moveTo() {},
+    lineTo() {},
+    quadraticCurveTo() {},
+    rect() {},
+    arc() {},
+    createRadialGradient() { return { addColorStop() {} }; },
+    strokeText() {},
+    ellipse() {},
+    fill() {},
+    stroke() {},
+    translate() {},
+    rotate() {},
+    scale() {},
     save() {},
     restore() {},
     drawImage(image) {
@@ -102,7 +117,11 @@ function startApp({ search, protocol = "file:", hostname = "", seed = 12345, tes
       }
       return elements.get(id);
     },
-    createElement: () => createElement(),
+    createElement(tag) {
+      const element = createElement();
+      if (tag === "canvas") element.getContext = () => drawingContext;
+      return element;
+    },
     addEventListener() {},
   };
   class ImageStub {
@@ -164,6 +183,7 @@ function startApp({ search, protocol = "file:", hostname = "", seed = 12345, tes
   if (testMode) {
     return {
       snapshot: () => window.GORO_DUNGEON_TEST_API.snapshot(),
+      debugSnapshot: () => window.GORO_DUNGEON_DEBUG_SNAPSHOT?.(),
       defeat: (reason) => window.GORO_DUNGEON_TEST_API.defeat(reason),
       spring: (options) => window.GORO_DUNGEON_TEST_API.spring(options),
       setInventory: (types) => window.GORO_DUNGEON_TEST_API.setInventory(types),
@@ -224,6 +244,29 @@ const publicHost = startApp({
   hostname: "example.github.io",
 });
 assert.strictEqual(publicHost, undefined, "public hosts should not expose the debug snapshot");
+
+// Exercise the real 5F layout and renderer. The debug monster override would
+// replace the generated enemy list and could hide a broken strong encounter.
+const strong5fApp = startApp({
+  search: "?debug=1&floor=5&encounter=1&adjacent=1",
+  testMode: true,
+});
+const strong5f = strong5fApp.debugSnapshot();
+assert.strictEqual(strong5f.floor, 5);
+assert.strictEqual(strong5f.specialEncounter?.monsterKey, "miniDevil");
+const strong5fEnemy = strong5f.enemies.find((enemy) => enemy.encounterRank === "strong");
+assert.strictEqual(strong5fEnemy?.sprite, "miniDevil");
+assert.strictEqual(
+  Math.abs(strong5fEnemy.x - strong5f.player.x) + Math.abs(strong5fEnemy.y - strong5f.player.y),
+  1,
+  "the debug start should place the player next to the generated strong Mini Devil"
+);
+assert(
+  strong5fApp.render().some((call) =>
+    call.type === "image" && /\/(?:monster_mini_devil\.svg|mini-devil-idle-v1\.webp)$/.test(call.src)
+  ),
+  "the first 5F gameplay frame should draw the strong Mini Devil's idle sprite"
+);
 
 const titleApp = startApp({ search: "", testMode: true });
 assert.strictEqual(titleApp.snapshot().scene, "title");
